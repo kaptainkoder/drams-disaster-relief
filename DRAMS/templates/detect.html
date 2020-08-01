@@ -1,0 +1,164 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}DRAMS{% endblock title %}
+
+{% block css %}
+    <style>
+        .vid {
+            padding: 0.5rem;
+        }
+        #monitor {
+            display: none;
+        }
+        label {
+            font-weight: bold;
+        }
+        .nodes {
+            display: none;
+            margin-left: 30px;
+            font-size: 1.5rem;
+        }
+
+        .embed-responsive-4by3::before {
+            padding-top: 0;
+        }
+
+        .detected {
+            border: 5px solid red;
+        }
+    </style>
+{% endblock css %}
+
+{% block pagetitle %}Detect{% endblock %}
+
+{% block content %}
+    <div class="row">
+        <div class="col-lg-3">
+            <div class="form-group row">
+                <label for="loc" class="col-sm-3 col-form-label">Location</label>
+                <div class="col-sm-9">
+                    <select class="form-control" id="loc" name="location">
+                        <option value="0">Select</option>
+                        <option value="Kolkata">Kolkata</option>
+                        <option value="Delhi">Delhi</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-9" style="text-align: right">
+            <div class="nodes">
+                <i class="nodesinfo fas fa-bullseye" data-container="body" data-toggle="popover" data-placement="top" data-content="Number of nodes"></i> : 20
+            </div>
+            <div class="nodes">
+                <i class="nodesinfo fas fa-dot-circle" data-container="body" data-toggle="popover" data-placement="top" data-content="Number of live nodes"></i> : 18
+            </div>
+            <div class="nodes">
+                <i class="nodesinfo far fa-dot-circle" data-container="body" data-toggle="popover" data-placement="top" data-content="Number of dead nodes"></i> : 2
+            </div>
+        </div>
+    </div>
+    <div class="row" id="monitor">
+        <div class="col-lg-6">
+            <div class="row">
+                <div class="col-md-4 vid">
+                    <div class="embed-responsive embed-responsive-4by3 detected">
+                        <img src="" alt="feed" style="max-width: 100%;">
+                    </div>
+                </div>
+                <div class="col-md-4 vid">
+                    <div class="embed-responsive embed-responsive-4by3">
+                        <img src="" alt="feed" style="max-width: 100%;">
+                    </div>
+                </div>
+                <div class="col-md-4 vid">
+                    <div class="embed-responsive embed-responsive-4by3">
+                        <img src="" alt="feed" style="max-width: 100%;">
+                    </div>
+                </div>
+                <div class="col-md-4 vid">
+                    <div class="embed-responsive embed-responsive-4by3">
+                        <img src="" alt="feed" style="max-width: 100%;">
+                    </div>
+                </div>
+                <div class="col-md-4 vid">
+                    <div class="embed-responsive embed-responsive-4by3">
+                        <img src="" alt="feed" style="max-width: 100%;">
+                    </div>
+                </div>
+                <div class="col-md-4 vid">
+                    <div class="embed-responsive embed-responsive-4by3">
+                        <img src="" alt="feed" style="max-width: 100%;">
+                    </div>
+                </div>
+                <div class="col-md-4 vid">
+                    <div class="embed-responsive embed-responsive-4by3">
+                        <img src="" alt="feed" style="max-width: 100%;">
+                    </div>
+                </div>
+                <div class="col-md-4 vid">
+                    <div class="embed-responsive embed-responsive-4by3">
+                        <img src="" alt="feed" style="max-width: 100%;">
+                    </div>
+                </div>
+                <div class="col-md-4 vid">
+                    <div class="embed-responsive embed-responsive-4by3">
+                        <img src="" alt="feed" style="max-width: 100%;">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6 h-100">
+            <div id="map" style="width: 100%; min-height: 500px;"></div>
+        </div>
+    </div>
+{% endblock content %}
+
+{% block modals %}
+    <div class="modal fade" id="sendalert" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-body text-center">
+                    <h3 class="modal-title">Flood Detected!</h3><br>
+                    <a href="{% url 'alert' %}" class="btn btn-primary mr-3">Go to Alert</a>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block script %}
+    <script>
+        $("#loc").on('change', function() {
+            {#alert($(this).val());#}
+            loc = $(this).val();
+            if (loc !== "0") {
+                $("#monitor").css("display", "flex");
+                $(".nodes").css("display", "inline-block");
+            }
+            else {
+                $("#monitor").css("display", "none");
+                $(".nodes").css("display", "none");
+            }
+        });
+        $(function () {
+            $('.nodesinfo').popover({
+              container: 'body',
+              trigger: 'hover'
+            })
+        })
+    </script>
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDeBKPe6snSckM7qYsFR_Yox7TLen6BXuE&callback=initMap&libraries=geometry" async defer></script>
+    <script>
+        function initMap() {
+            var map = new google.maps.Map(document.getElementById('map'),{
+                zoom: 13,
+                center: {
+                    lat: 12.9,
+                    lng: 77.6
+                }
+            });
+        }
+    </script>
+{% endblock script %}

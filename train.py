@@ -2,6 +2,8 @@
 # python train.py --lr-find 1
 # python train.py
 
+# Added model weights for Fire and Flood
+
 import matplotlib
 matplotlib.use("Agg")
 

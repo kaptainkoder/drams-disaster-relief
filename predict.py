@@ -1,5 +1,7 @@
 # USAGE
-# python predict.py --input videos/Assam_floods.mp4 --output output/natural_disasters.avi
+# python predict.py --input (fire/flood video).mp4 --output output/natural_disasters.avi
+
+# Prediction for fire and flood added 
 
 from tensorflow.keras.models import load_model
 from flooddetector import config

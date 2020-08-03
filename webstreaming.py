@@ -1,7 +1,7 @@
 # USAGE
 # python webstreaming.py --input videos/city_flood.mp4 --ip 0.0.0.0 --port 8000
 
-from pyimagesearch.prediction_on_video import PredictDisaster
+from flooddetector.prediction_on_video import PredictDisaster
 from imutils.video import VideoStream
 from flask import Response
 from flask import Flask

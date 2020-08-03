@@ -1,6 +1,6 @@
 import os
 
-DATASET_PATH = "flood_dataset"
+DATASET_PATH = "dataset"
 
 CLASSES = ["Flood", "Fire"]
 
@@ -15,7 +15,7 @@ STEP_SIZE = 8
 CLR_METHOD = "triangular"
 NUM_EPOCHS = 40
 
-MODEL_PATH = os.path.sep.join(["output", "natural_disaster_2.model"])
+MODEL_PATH = os.path.sep.join(["output", "flood.model"])
 
 LRFIND_PLOT_PATH = os.path.sep.join(["output", "lrfind_plot.png"])
 TRAINING_PLOT_PATH = os.path.sep.join(["output", "training_plot.png"])

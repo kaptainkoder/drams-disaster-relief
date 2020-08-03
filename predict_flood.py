@@ -50,8 +50,10 @@ while True:
 
 	results = np.array(Q).mean(axis=0)
 	i = np.argmax(results)
-	label = config.CLASSES[i]
-	#label = i
+	if i==1:
+		label = "Nothing"
+	else:
+		label = config.CLASSES[i]
 
 	text = "activity: {}".format(label)
 	cv2.putText(output, text, (35, 50), cv2.FONT_HERSHEY_SIMPLEX,
